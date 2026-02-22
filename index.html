@@ -1,0 +1,263 @@
+Put your HTML text here<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Abdul Ali - Professional Profile</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --dark: #333;
+            --light: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: #eee;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* KPI Cards */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--success);
+        }
+
+        .kpi-card h2 { margin: 0; color: var(--success); font-size: 1.8rem; }
+        .kpi-card p { margin: 5px 0 0; font-weight: bold; font-size: 0.9rem; color: #666; }
+
+        /* Sections */
+        .content-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block; /* Show when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.title {
+            color: var(--secondary);
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .exp-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exp-item:last-child { border: none; }
+
+        .tag-ai {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        ul { line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MOHAMMED ABDUL ALI</h1>
+    <p>Finance Professional | AI & Automation Enthusiast | CIBOP Certified</p>
+</header>
+
+<div class="nav-container">
+    <button class="nav-btn active" onclick="showSection('home', this)">🏠 Home (All)</button>
+    <button class="nav-btn" onclick="showSection('about', this)">👤 About</button>
+    <button class="nav-btn" onclick="showSection('experience', this)">💼 Experience</button>
+    <button class="nav-btn" onclick="showSection('achievements', this)">🏆 Achievements</button>
+    <button class="nav-btn" onclick="showSection('contact', this)">📞 Contact</button>
+</div>
+
+<div class="container">
+
+    <div class="kpi-container">
+        <div class="kpi-card"><h2>70%</h2><p>Workload Reduced (AI)</p></div>
+        <div class="kpi-card"><h2>₹22Cr</h2><p>Revenue Recovered</p></div>
+        <div class="kpi-card"><h2>4+ Yrs</h2><p>Professional Exp.</p></div>
+        <div class="kpi-card"><h2>15+</h2><p>Branches Managed</p></div>
+    </div>
+
+    <div id="about" class="content-section active">
+        <h2 class="title">Professional Summary</h2>
+        [span_5](start_span)<p>Finance professional with over 4 years of experience in financial reporting, data analytics, and reconciliation[span_5](end_span). [span_6](start_span)Skilled in handling large datasets and ensuring accuracy for senior management decision-making[span_6](end_span).</p>
+        [span_7](start_span)<p>Expert in <strong>AI Integration</strong>—successfully reduced manual work by 70% at Sri Balaji Maxmail by automating repetitive financial tasks[span_7](end_span).</p>
+        
+        <div class="chart-container">
+            <canvas id="skillsChart"></canvas>
+        </div>
+    </div>
+
+    <div id="experience" class="content-section active">
+        <h2 class="title">Experience</h2>
+        
+        <div class="exp-item">
+            <h3>Senior Accounts Executive <span class="tag-ai">AI & Automation Focus</span></h3>
+            <p><strong>Sri Balaji Maxmail Pvt Ltd</strong> | [span_8](start_span)Jan 2025 – Present[span_8](end_span)</p>
+            <ul>
+                [span_9](start_span)<li>Implemented AI tools to <strong>reduce manual workload by 70%</strong>[span_9](end_span).</li>
+                [span_10](start_span)<li>Created automated systems to minimize errors and streamline 15-branch reconciliations[span_10](end_span).</li>
+                [span_11](start_span)<li>Ensuring compliance with GST, TDS, and Payroll regulations[span_11](end_span).</li>
+            </ul>
+        </div>
+
+        <div class="exp-item">
+            <h3>Assistant Manager - Finance & Accounts</h3>
+            <p><strong>Medijourn Solutions Pvt Ltd</strong> | [span_12](start_span)Feb 2022 – Oct 2024[span_12](end_span)</p>
+            <ul>
+                [span_13](start_span)<li>Managed end-to-end financial processes, payroll, and statutory compliance[span_13](end_span).</li>
+                [span_14](start_span)<li>Prepared monthly MIS reports for senior management[span_14](end_span).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="achievements" class="content-section active">
+        <h2 class="title">Key Achievements</h2>
+        <ul>
+            [span_15](start_span)[span_16](start_span)<li><strong>Revenue Recovery:</strong> Successfully recovered <strong>₹22 crore</strong> in stuck revenue from Apollo Hospitals[span_15](end_span)[span_16](end_span).</li>
+            [span_17](start_span)<li><strong>Process Optimization:</strong> Automated manual workflows at Sri Balaji Maxmail to save 70% of task time[span_17](end_span).</li>
+            [span_18](start_span)<li><strong>Certifications:</strong> Certified Investment Banking Operations Professional (CIBOP)[span_18](end_span).</li>
+            [span_19](start_span)<li><strong>Awards:</strong> "Going the Extra Mile" and "Certificate of Appreciation" from Medijourn Solutions[span_19](end_span).</li>
+        </ul>
+    </div>
+
+    <div id="contact" class="content-section active">
+        <h2 class="title">Contact Details</h2>
+        [span_20](start_span)<p><strong>Email:</strong> <a href="mailto:alimuhammedabdul8@gmail.com">alimuhammedabdul8@gmail.com</a>[span_20](end_span)</p>
+        [span_21](start_span)<p><strong>Phone:</strong> +91 70970 64594[span_21](end_span)</p>
+        [span_22](start_span)<p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/mohammed-abdul-ali-274260200" target="_blank">linkedin.com/in/mohammed-abdul-ali</a>[span_22](end_span)</p>
+        Hyderabad[span_23](end_span)</p>
+    </div>
+
+</div>
+
+<script>
+    function showSection(sectionId, btn) {
+        const sections = document.querySelectorAll('.content-section');
+        const buttons = document.querySelectorAll('.nav-btn');
+
+        // Reset buttons
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        if (sectionId === 'home') {
+            // Show all sections
+            sections.forEach(sec => sec.classList.add('active'));
+        } else {
+            // Show only selected section
+            sections.forEach(sec => {
+                if (sec.id === sectionId) {
+                    sec.classList.add('active');
+                } else {
+                    sec.classList.remove('active');
+                }
+            });
+        }
+    }
+
+    // Skills Graph
+    const ctx = document.getElementById('skillsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: ['Reporting', 'AI Automation', 'Data Analysis', 'Taxation', 'Reconciliation'],
+            datasets: [{
+                label: 'Skill Proficiency',
+                data: [90, 95, 85, 80, 90],
+                backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                borderColor: 'rgba(52, 152, 219, 1)',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            scales: { r: { suggestMin: 0, suggestMax: 100 } }
+        }
+    });
+</script>
+
+</body>
+</html>
